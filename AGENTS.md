@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## QalabOS architecture
+- Keep all deterministic catalog data, pricing, order persistence and simulated async actions in src/services; this separates a future Firebase adapter from presentation.
+- Keep the bilingual shell and shared state in src/components/qalab/workspace.tsx around the root Outlet; distinct workspace views have their own file routes.
+- All assistance and audits are explicitly simulated; no AI model, supplier, authentication or backend service is called.
+- Read browser persistence after hydration; localStorage is allowed only for this intentionally frontend-only demo.
+- Localize visible strings in both languages and use logical layout properties; Arabic must switch the entire document to RTL.
