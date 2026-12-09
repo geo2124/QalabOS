@@ -35,3 +35,8 @@ use the editor.
 - All assistance and audits are explicitly simulated; no AI model, supplier, authentication or backend service is called.
 - Read browser persistence after hydration; localStorage is allowed only for this intentionally frontend-only demo.
 - Localize visible strings in both languages and use logical layout properties; Arabic must switch the entire document to RTL.
+- Public pages are /, /services, /contact and /consultancy; the shared root provider renders their PublicShell and the workspace shell elsewhere, keeping bilingual state and AI access consistent.
+- The workspace overview lives at /dashboard; / is the marketing landing page, so all workspace overview navigation targets /dashboard.
+- Demo account dialogs never store or verify passwords, and demo request forms disclose browser-only persistence with no real delivery.
+- Dashboard aggregate metrics derive from persisted orders in mockDashboard; any illustrative benchmarks remain explicitly labeled as modeled.
+- Use Brand for all wordmark placements and keep a mobile header wordmark visible; the floating assistant uses the exact uploaded logomark.

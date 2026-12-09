@@ -11,8 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BuilderRouteImport } from './routes/builder'
+import { Route as ConsultancyRouteImport } from './routes/consultancy'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as PrepressRouteImport } from './routes/prepress'
+import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TeamRouteImport } from './routes/team'
 
 const IndexRoute = IndexRouteImport.update({
@@ -25,6 +29,21 @@ const BuilderRoute = BuilderRouteImport.update({
   path: '/builder',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConsultancyRoute = ConsultancyRouteImport.update({
+  id: '/consultancy',
+  path: '/consultancy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrdersRoute = OrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
@@ -33,6 +52,11 @@ const OrdersRoute = OrdersRouteImport.update({
 const PrepressRoute = PrepressRouteImport.update({
   id: '/prepress',
   path: '/prepress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamRoute = TeamRouteImport.update({
@@ -44,38 +68,82 @@ const TeamRoute = TeamRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/builder': typeof BuilderRoute
+  '/consultancy': typeof ConsultancyRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/orders': typeof OrdersRoute
   '/prepress': typeof PrepressRoute
+  '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/builder': typeof BuilderRoute
+  '/consultancy': typeof ConsultancyRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/orders': typeof OrdersRoute
   '/prepress': typeof PrepressRoute
+  '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/builder': typeof BuilderRoute
+  '/consultancy': typeof ConsultancyRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/orders': typeof OrdersRoute
   '/prepress': typeof PrepressRoute
+  '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/builder' | '/orders' | '/prepress' | '/team'
+  fullPaths:
+    | '/'
+    | '/builder'
+    | '/consultancy'
+    | '/contact'
+    | '/dashboard'
+    | '/orders'
+    | '/prepress'
+    | '/services'
+    | '/team'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/builder' | '/orders' | '/prepress' | '/team'
-  id: '__root__' | '/' | '/builder' | '/orders' | '/prepress' | '/team'
+  to:
+    | '/'
+    | '/builder'
+    | '/consultancy'
+    | '/contact'
+    | '/dashboard'
+    | '/orders'
+    | '/prepress'
+    | '/services'
+    | '/team'
+  id:
+    | '__root__'
+    | '/'
+    | '/builder'
+    | '/consultancy'
+    | '/contact'
+    | '/dashboard'
+    | '/orders'
+    | '/prepress'
+    | '/services'
+    | '/team'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BuilderRoute: typeof BuilderRoute
+  ConsultancyRoute: typeof ConsultancyRoute
+  ContactRoute: typeof ContactRoute
+  DashboardRoute: typeof DashboardRoute
   OrdersRoute: typeof OrdersRoute
   PrepressRoute: typeof PrepressRoute
+  ServicesRoute: typeof ServicesRoute
   TeamRoute: typeof TeamRoute
 }
 
@@ -95,6 +163,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuilderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/consultancy': {
+      id: '/consultancy'
+      path: '/consultancy'
+      fullPath: '/consultancy'
+      preLoaderRoute: typeof ConsultancyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/orders': {
       id: '/orders'
       path: '/orders'
@@ -107,6 +196,13 @@ declare module '@tanstack/react-router' {
       path: '/prepress'
       fullPath: '/prepress'
       preLoaderRoute: typeof PrepressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team': {
@@ -122,8 +218,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BuilderRoute: BuilderRoute,
+  ConsultancyRoute: ConsultancyRoute,
+  ContactRoute: ContactRoute,
+  DashboardRoute: DashboardRoute,
   OrdersRoute: OrdersRoute,
   PrepressRoute: PrepressRoute,
+  ServicesRoute: ServicesRoute,
   TeamRoute: TeamRoute,
 }
 export const routeTree = rootRouteImport

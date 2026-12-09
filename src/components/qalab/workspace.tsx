@@ -6,6 +6,9 @@ import tariqPortrait from '@/assets/tariq.asset.json';
 import laylaPortrait from '@/assets/layla.asset.json';
 import karimPortrait from '@/assets/karim.asset.json';
 const portraits: Record<string, { url: string }> = { mya: myaPortrait, tariq: tariqPortrait, layla: laylaPortrait, karim: karimPortrait };
+import { PublicShell } from './website';
+import { Brand } from './brand';
+import logomark from '@/assets/logomark.asset.json';
 import logoDark from '@/assets/logo-dark.asset.json';
 import logoLight from '@/assets/logo-light.asset.json';
 import { agents, respond } from '@/services/mockAgents';
@@ -16,7 +19,7 @@ const WorkspaceContext = createContext<WorkspaceValue | null>(null);
 export function useWorkspace() { const value = useContext(WorkspaceContext); if (!value) throw new Error('Workspace is required'); return value; }
 export function Avatar({ id, small = false }: { id: string; small?: boolean }) { const agent = agents.find(a => a.id === id); return <span className={`agent-avatar ${id} ${small ? 'small' : ''}`}>{portraits[id] ? <img src={portraits[id]!.url} alt={agent?.name[0] ?? id} /> : agent?.initials}<i /></span>; }
 const navigation = [
- { to: '/' as const, name: ['Overview', 'نظرة عامة'] as Label, icon: LayoutDashboard },
+ { to: '/dashboard' as const, name: ['Overview', 'نظرة عامة'] as Label, icon: LayoutDashboard },
  { to: '/builder' as const, name: ['Spec & Pricing', 'المواصفات والتسعير'] as Label, icon: Boxes },
  { to: '/prepress' as const, name: ['Prepress Studio', 'استوديو الطباعة'] as Label, icon: ScanLine },
  { to: '/orders' as const, name: ['Production Tracker', 'متتبع الإنتاج'] as Label, icon: Factory },
@@ -33,20 +36,21 @@ export function Workspace({ children }: { children: ReactNode }) {
  const saveOrders = (next: Order[]) => { setOrders(next); persistOrders(next); };
  const active = navigation.find(n => n.to === pathname) ?? navigation[0]!;
  return <WorkspaceContext.Provider value={{ lang, t, l, orders, saveOrders, admin, openAgent: setAgentId }}>
- <div className="workspace">
+ <div className={['/','/services','/contact','/consultancy'].includes(pathname) ? 'public-workspace' : 'workspace'}>
+ {['/','/services','/contact','/consultancy'].includes(pathname) ? <PublicShell dark={dark} setDark={setDark} switchLanguage={() => setLang(lang === 'en' ? 'ar' : 'en')}>{ready ? children : <div className="loading-state">{t('Preparing your experience…','جارٍ إعداد تجربتك…')}</div>}</PublicShell> : <>
  {menu && <button className="mobile-scrim" aria-label={t('Close navigation', 'إغلاق القائمة')} onClick={() => setMenu(false)} />}
  <aside className={`sidebar ${menu ? 'is-open' : ''}`}>
- <Link to="/" className="brand" aria-label="QalabOS"><img src={(dark ? logoDark : logoLight).url} alt="QalabOS — ENGINEER YOUR BRAND" /></Link>
+ <Link to="/" className="workspace-brand" aria-label="QalabOS"><Brand dark={dark}/></Link>
  <button className="organization" onClick={() => setAdmin(!admin)}><span className="org-icon"><Boxes size={18} /></span><span><strong>{t('Kalei Coffee Co.', 'شركة كالاي للقهوة')}</strong><small>{admin ? t('Operations workspace', 'مساحة العمليات') : t('Buyer workspace', 'مساحة المشتري')}</small></span><ChevronsUpDown size={15} /></button>
  <div className="nav-caption">{t('WORKSPACE', 'مساحة العمل')}</div>
  <nav>{navigation.map(n => <Link key={n.to} to={n.to} className={pathname === n.to ? 'nav-item active' : 'nav-item'}><n.icon size={19}/><span>{l(n.name)}</span>{n.to === '/team' && <span className="nav-number">4</span>}</Link>)}</nav>
  <div className="sidebar-team"><div className="nav-caption">{t('YOUR AI TEAM', 'فريقك الذكي')}<span className="live-dot" /></div>{agents.map(a => <button key={a.id} onClick={() => setAgentId(a.id)}><Avatar id={a.id} small /><span><strong>{l(a.name)}</strong><small>{l(a.short)}</small></span><span className="tiny-dot" /></button>)}</div>
  <div className="sidebar-bottom"><div className="support-card"><span className="support-icon"><Sparkles size={17}/></span><strong>{t('Built for your next big thing.', 'مصمم لخطوتك الكبيرة التالية.')}</strong><p>{t('From first spec to final delivery. Your team is ready.', 'من أول مواصفة إلى آخر توصيل. فريقك جاهز.')}</p><button onClick={() => setAgentId('mya')}>{t('Ask your AI team', 'اسأل فريقك الذكي')}<ArrowUpRight size={14}/></button></div><button className="help-button" onClick={() => setAgentId('karim')}><HelpCircle size={17}/>{t('Help & resources', 'المساعدة والموارد')}<ArrowUpRight size={14}/></button><div className="profile"><span className="profile-avatar">KA</span><span><strong>{t('Khaled Ayoubi', 'خالد أيوبي')}</strong><small>{t('Workspace owner', 'مالك مساحة العمل')}</small></span><Settings2 size={16}/></div></div>
  </aside>
- <div className="main-column"><header className="topbar"><div className="breadcrumb"><button className="icon-button mobile-toggle" aria-label={t('Open navigation', 'فتح القائمة')} onClick={() => setMenu(!menu)}><Menu size={20}/></button><span>{admin ? t('Operations control tower', 'برج مراقبة العمليات') : t('Buyer workspace', 'مساحة المشتري')}</span><span className="slash">/</span><strong>{l(active.name)}</strong></div><div className="top-actions"><span className="demo-pill">{t('DEMO', 'تجريبي')}</span><button className="role-switch" onClick={() => setAdmin(!admin)}>{admin ? t('Admin / Operations', 'الإدارة / العمليات') : t('F&B Buyer', 'مشتري الأغذية')}<ChevronDown size={13}/></button><span className="top-divider"/><button className="language-button" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')} aria-label={t('Switch to Arabic', 'Switch to English')}>{lang === 'en' ? 'EN' : 'AR'}<span>{lang === 'en' ? 'ع' : 'EN'}</span></button><button className="icon-button" onClick={() => setDark(!dark)} aria-label={t('Toggle theme', 'تبديل المظهر')}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button><div className="notification-wrap"><button className="icon-button notification" aria-label={t('Notifications', 'الإشعارات')} onClick={() => setNotice(!notice)}><Bell size={18}/><i/></button>{notice && <div className="notification-panel"><strong>{t('You’re up to date', 'أنت على اطلاع')}</strong><p>{t('Karim is monitoring your production runs. All times and alerts are simulated.', 'كريم يتابع عمليات الإنتاج. جميع المواعيد والتنبيهات محاكاة.')}</p></div>}</div></div></header>
+ <div className="main-column"><header className="topbar"><div className="breadcrumb"><button className="icon-button mobile-toggle" aria-label={t('Open navigation', 'فتح القائمة')} onClick={() => setMenu(!menu)}><Menu size={20}/></button><Link to="/" className="mobile-brand" aria-label="QalabOS"><Brand dark={dark}/></Link><span>{admin ? t('Operations control tower', 'برج مراقبة العمليات') : t('Buyer workspace', 'مساحة المشتري')}</span><span className="slash">/</span><strong>{l(active.name)}</strong></div><div className="top-actions"><span className="demo-pill">{t('DEMO', 'تجريبي')}</span><button className="role-switch" onClick={() => setAdmin(!admin)}>{admin ? t('Admin / Operations', 'الإدارة / العمليات') : t('F&B Buyer', 'مشتري الأغذية')}<ChevronDown size={13}/></button><span className="top-divider"/><button className="language-button" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')} aria-label={t('Switch to Arabic', 'Switch to English')}>{lang === 'en' ? 'EN' : 'AR'}<span>{lang === 'en' ? 'ع' : 'EN'}</span></button><button className="icon-button" onClick={() => setDark(!dark)} aria-label={t('Toggle theme', 'تبديل المظهر')}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button><div className="notification-wrap"><button className="icon-button notification" aria-label={t('Notifications', 'الإشعارات')} onClick={() => setNotice(!notice)}><Bell size={18}/><i/></button>{notice && <div className="notification-panel"><strong>{t('You’re up to date', 'أنت على اطلاع')}</strong><p>{t('Karim is monitoring your production runs. All times and alerts are simulated.', 'كريم يتابع عمليات الإنتاج. جميع المواعيد والتنبيهات محاكاة.')}</p></div>}</div></div></header>
  <main className="page-content">{ready ? children : <div className="loading-state">{t('Preparing your workspace…', 'جارٍ إعداد مساحة العمل…')}</div>}</main><footer className="workspace-footer"><span><span className="live-dot"/>{t('All systems operational', 'جميع الأنظمة تعمل')}</span><span>{t('Engineered in Lebanon. Built for MENA.', 'صُنع في لبنان. لكل المنطقة.')}<span className="footer-version">QalabOS v1.0</span></span></footer>
- </div>
- <button className="floating-ai" onClick={() => setAgentId('mya')} aria-label={t('Open AI assistant', 'فتح المساعد الذكي')}><Sparkles size={20}/></button>
+ </div></>}
+ <button className="floating-ai" onClick={() => setAgentId('mya')} aria-label={t('Open AI assistant', 'فتح المساعد الذكي')}><span className="ai-mark"><img src={logomark.url} alt="QalabOS AI" width={1366} height={768}/></span></button>
  {agentId && <AgentDrawer key={`${agentId}-${lang}`} id={agentId} onClose={() => setAgentId(null)} />}
  </div></WorkspaceContext.Provider>;
 }
@@ -60,4 +64,4 @@ function AgentDrawer({ id, onClose }: { id: string; onClose: () => void }) {
 }
 export function PageHeading({ eyebrow, title, description, children }: { eyebrow: string; title: string; description: string; children?: ReactNode }) { return <div className="page-heading"><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{children}</div>; }
 export function SectionTitle({ title, description, children }: { title: string; description?: string; children?: ReactNode }) { return <div className="section-title"><div><h2>{title}</h2>{description && <p>{description}</p>}</div>{children}</div>; }
-export function PrimaryLink({ to, children }: { to: '/' | '/builder' | '/prepress' | '/orders' | '/team'; children: ReactNode }) { return <Link to={to} className="primary-button"><Plus size={16}/>{children}</Link>; }
+export function PrimaryLink({ to, children }: { to: '/' | '/dashboard' | '/builder' | '/prepress' | '/orders' | '/team'; children: ReactNode }) { return <Link to={to} className="primary-button"><Plus size={16}/>{children}</Link>; }

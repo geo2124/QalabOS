@@ -1,0 +1,2 @@
+import type { Order } from './mockOrders';
+export function dashboardStats(orders: Order[]) { const active=orders.filter(o=>o.stage<5);const total=orders.reduce((s,o)=>s+o.total,0);const units=orders.reduce((s,o)=>s+o.quantity,0);return { active:active.length,pending:orders.filter(o=>o.stage<2).length,total,units,savings:Math.round(total*.186),cleared:orders.filter(o=>o.stage>=2).length,dispatched:orders.filter(o=>o.stage===5).length }; }
